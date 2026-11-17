@@ -73,20 +73,20 @@ randomat_settings.catList.OnRowSelected = function(self, LineID, Line)
         end
     end
 
-    if randomat_settings.curPanel ~= nil then
+    if randomat_settings.curPanel then
         randomat_settings.curPanel:SetZPos(-1)
-        xlib.addToAnimQueue("pnlSlide", { panel=randomat_settings.curPanel, startx=0, starty=0, endx=-435, endy=0, setvisible=false })
+        randomat_settings.curPanel:SetVisible(false)
     end
 
     if nPanel ~= randomat_settings.curPanel then
         nPanel:SetZPos(0)
-        xlib.addToAnimQueue("pnlSlide", { panel=nPanel, startx=-435, starty=0, endx=0, endy=0, setvisible=true })
+        nPanel:SetVisible(true)
         randomat_settings.curPanel = nPanel
     else
         self:ClearSelection()
         randomat_settings.curPanel = nil
     end
-    xlib.animQueue_start()
+
     if nPanel.onOpen then nPanel.onOpen() end
 end
 
