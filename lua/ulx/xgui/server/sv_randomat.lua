@@ -505,6 +505,7 @@ util.AddNetworkString("rdmtreset")
 util.AddNetworkString("rdmtrandom")
 util.AddNetworkString("rdmtresetweights")
 util.AddNetworkString("rdmtclearhistory")
+util.AddNetworkString("rdmttestconditions")
 
 net.Receive("rdmtdisableall", function()
     RunConsoleCommand("ttt_randomat_disableall")
@@ -541,6 +542,16 @@ net.Receive("rdmtreset", function()
 
     for _, v in player.Iterator() do
         v:PrintMessage(HUD_PRINTTALK, "Reset configs to default values")
+    end
+end)
+
+net.Receive("rdmttestconditions", function(len, ply)
+    local eventId = net.ReadString()
+    local canTrigger, reason = Randomat:CanEventRun(eventId)
+    if canTrigger then
+        ply:PrintMessage(HUD_PRINTTALK, "The event with ID '" .. eventId .. "' can be triggered.")
+    else
+        ply:PrintMessage(HUD_PRINTTALK, "The event with ID '" .. eventId .. "' cannot be triggered. Reason: " .. reason)
     end
 end)
 

@@ -308,6 +308,14 @@ local function LoadRandomatULXEvents(eventsULX)
         end
         AddToList(trigger, lst)
 
+        local test = xlib.makebutton{w=150, label="Test Event Conditions", parent=lst}
+        test.DoClick=function()
+            net.Start("rdmttestconditions")
+                net.WriteString(k)
+            net.SendToServer()
+        end
+        AddToList(test, lst)
+
         xgui.hookEvent("onProcessModules", nil, pnl.processModules)
 
         local fullDisplayName = ""
